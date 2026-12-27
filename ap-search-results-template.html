@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartment search results</title>
+<style>
+body{max-width:76rem;margin:auto;padding:2rem 1rem;font:1rem/1.55 system-ui,sans-serif;color:#18252d;background:#f6f8f9}
+h1,h2,h3{line-height:1.2;color:#153e44} section{margin:2rem 0}
+.scroll{overflow-x:auto;background:white;border:1px solid #c8d4d8;border-radius:.5rem}
+table{border-collapse:collapse;width:100%} caption{text-align:left;padding:.75rem;font-weight:650}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid #dce4e7}
+thead th{background:#e6eff0} tbody tr:last-child>*{border-bottom:0}
+.listings{min-width:67rem} a{color:#13565e}
+@media print{body{background:white;padding:0}.scroll{overflow:visible}.listings{min-width:0;font-size:9pt}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>Apartment search results</h1>
+<p>Search date {{search_date}} · Availability checked {{checked_date}}</p>
+</header>
+<nav aria-labelledby="contents">
+<h2 id="contents">Table of contents</h2>
+<ul>
+<li><a href="#affordability-intake">Affordability intake</a></li>
+<li><a href="#search-requirements">Search requirements</a></li>
+<li><a href="#location-cost-comparison">Location cost comparison</a></li>
+<li><a href="#ranked-apartments">Ranked apartments</a>
+<ul><!-- Repeat this link for each region. --><li><a href="#region-{{region_id}}">{{region_name}}</a></li></ul>
+</li>
+<li><a href="#search-adjustments">Search adjustments</a></li>
+<li><a href="#pending-verification">Pending verification</a></li>
+</ul>
+</nav>
+<main>
+<section>
+<h2 id="affordability-intake">Affordability intake</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Intake item</th><th scope="col">Answer or estimate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Current location and lease end</th><td>{{current_location_and_lease_end}}</td></tr>
+<tr><th scope="row">Estimated move-in date and flexibility</th><td>{{estimated_move_in_and_flexibility}}</td></tr>
+<tr><th scope="row">Current base rent, extras, and all-in housing cost</th><td>{{current_housing_cost_breakdown}}</td></tr>
+<tr><th scope="row">Comfort with current rent</th><td>{{current_rent_comfort}}</td></tr>
+<tr><th scope="row">Monthly take-home income and whose finances are included</th><td>{{income_and_household_scope}}</td></tr>
+<tr><th scope="row">Variable income and assumptions</th><td>{{variable_income_assumptions}}</td></tr>
+<tr><th scope="row">Nonhousing spending and debt payments</th><td>{{nonhousing_spending_and_debt}}</td></tr>
+<tr><th scope="row">Monthly savings target and cushion</th><td>{{savings_and_cushion}}</td></tr>
+<tr><th scope="row">Move-in funds and protected reserves</th><td>{{move_in_funds_and_reserves}}</td></tr>
+<tr><th scope="row">Expected spending changes after moving</th><td>{{post_move_cost_changes}}</td></tr>
+<tr><th scope="row">Comfortable rent range and ceiling</th><td>{{base_rent_range_all_in_range_and_ceiling}}</td></tr>
+<tr><th scope="row">Regular destinations and office days</th><td>{{destinations_and_weekly_or_monthly_frequency}}</td></tr>
+<tr><th scope="row">Commute modes, routes, and timing by location</th><td>{{commute_modes_routes_and_timing}}</td></tr>
+<tr><th scope="row">Tolls, parking, fares, and reimbursements</th><td>{{trip_costs_parking_passes_and_reimbursements}}</td></tr>
+<!-- Add rows for any other intake answers. -->
+</tbody></table></div>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="search-requirements">Search requirements</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Requirement or preference</th><th scope="col">Priority</th><th scope="col">Approved fallback</th></tr></thead>
+<tbody>
+<tr><th scope="row">Target regions and exclusions</th><td>{{regions_and_exclusions}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Move-in window and lease length</th><td>{{earliest_latest_and_lease_length}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Monthly and move-in budgets</th><td>{{preferred_all_in_hard_cap_and_upfront_cap}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Commute and walkability</th><td>{{destinations_modes_and_time_limits}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Bedrooms, bathrooms, and size</th><td>{{layout_and_size}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Building year and construction</th><td>{{building_year_renovation_and_material}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Noise, setting, and safety considerations</th><td>{{noise_setting_and_safety_factors}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Pets and parking</th><td>{{pet_and_parking_requirements}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<tr><th scope="row">Amenities, access, and other dealbreakers</th><td>{{other_requirements}}</td><td>{{priority}}</td><td>{{fallback}}</td></tr>
+<!-- Split grouped rows when their criteria have different priorities. Include every captured criterion. -->
+</tbody></table></div>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="location-cost-comparison">Location cost comparison</h2>
+<p>{{monthly_trip_assumptions_and_rate_sources}}</p>
+<div class="scroll"><table>
+<caption>Monthly housing and travel costs</caption>
+<thead><tr><th scope="col">Location</th><th scope="col">All-in housing</th><th scope="col">Tolls and congestion charges</th><th scope="col">Destination parking</th><th scope="col">Transit, fuel, and other costs</th><th scope="col">Reimbursements</th><th scope="col">Combined total</th><th scope="col">Difference vs. current</th></tr></thead>
+<tbody>
+<tr><th scope="row">{{current_location}}</th><td>{{housing}}</td><td>{{tolls}}</td><td>{{parking}}</td><td>{{other}}</td><td>{{reimbursements}}</td><td>{{total}}</td><td>Baseline</td></tr>
+<!-- Repeat this row for each target region or commute scenario. -->
+<tr><th scope="row">{{target_location}}</th><td>{{housing}}</td><td>{{tolls}}</td><td>{{parking}}</td><td>{{other}}</td><td>{{reimbursements}}</td><td>{{total}}</td><td>{{difference}}</td></tr>
+</tbody></table></div>
+<p>{{break_even_rent_commute_time_and_unknowns}}</p>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="ranked-apartments">Ranked apartments</h2>
+<p>{{match_count_and_highest_impact_tradeoff}}</p>
+<!-- Repeat this region block for each region. Order regions by their top result and use global ranks. -->
+<h3 id="region-{{region_id}}">{{region_name}}</h3>
+<div class="scroll"><table class="listings">
+<caption>Best matches in {{region_name}}</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Property and unit</th><th scope="col">Availability and lease</th><th scope="col">Cost</th><th scope="col">Specs and fit</th><th scope="col">Reviews and trade-offs</th><th scope="col">Sources</th></tr></thead>
+<tbody>
+<tr><td>{{global_rank}}</td><th scope="row">{{property_address_and_unit}}</th><td>{{move_in_lease_and_date_checked}}</td><td>{{base_rent_fees_all_in_upfront_and_concession_terms}}</td><td>{{layout_size_features_commute_and_match_status}}</td><td>{{review_dates_themes_tradeoffs_and_unknowns}}</td><td><a href="{{listing_url}}">Listing</a><br><a href="{{evidence_url}}">Supporting source</a></td></tr>
+</tbody></table></div>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="search-adjustments">Search adjustments</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Pass</th><th scope="col">Preference relaxed</th><th scope="col">Cumulative changes</th><th scope="col">Outcome</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>Full requirements</td><td>None</td><td>{{strict_search_outcome}}</td></tr>
+<tr><th scope="row">{{pass_number}}</th><td>{{one_preference_relaxed}}</td><td>{{all_relaxations_so_far}}</td><td>{{pass_outcome}}</td></tr></tbody>
+</table></div>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="pending-verification">Pending verification</h2>
+<ul><li>{{property_and_unverified_hard_requirement}} · <a href="{{lead_url}}">Listing</a></li></ul>
+<p>{{coverage_and_evidence_limits}}</p>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+</main>
+</body>
+</html>
