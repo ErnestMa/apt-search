@@ -52,7 +52,12 @@ Compare the current location with each confirmed target region using estimated a
 - Summarize the cheapest verified all-in option and up to three strongest verified matches when available. Identify suspicious listings separately with the specific evidence, such as a large price gap against nearby comparable units, conflicting addresses or photos, or an upfront deposit demand before viewing. Verify the property and contact channel through independent sources before suggesting outreach.
 - When the user requests outreach, find the verified contact channel and draft a unit-specific inquiry or tour request. Show the recipient, message, and information to be submitted, then obtain explicit approval before sending or submitting anything. Keep a record of approved outreach and its status for the active search to avoid duplicate contacts. For applications, review the verified form and let the user enter sensitive identifiers and payment details directly. Capture screenshots only when requested and appropriate.
 
-Adapted from [Apartment Finder by hanzili](https://github.com/hanzili/hanzi-browse/blob/main/server/skills/apartment-finder/SKILL.md).
+
+### Listing quality and search follow-up
+
+- Track each source searched, search date, applied filters, and what remains unverified. For fast-moving classifieds, check the posting date and sort by newest when the platform supports it. Give the user direct unit URLs and include optional filtered search links for monitoring.
+- Treat a rent substantially below comparable units as a reason to investigate. Check the address, photos, availability, and who is authorized to lease the property. Flag remote-key offers, pressure to transfer deposits, and conflicting listings beside the relevant lead. Record what you checked and what the user still needs to verify.
+- For a requested tour inquiry, include the unit, asking rent, expected move-in date, and desired viewing times. Review the recipient and message with the user before sending. Record the result only after the platform confirms it. Avoid collecting payment or background-check details in the search workflow.
 
 ### Unit verification, true cost, and neighborhood checks
 
@@ -62,7 +67,6 @@ Adapted from [Apartment Finder by hanzili](https://github.com/hanzili/hanzi-brow
 - Research neighborhood conditions relevant to the brief using dated street imagery, transit and walking routes, nearby noise sources, and official flood or incident data when applicable. Identify what could still be checked during a visit at the user's typical travel or sleep hours. Generate the interactive map described below alongside the report.
 - On request, help review a lease for actual charges, renewal and notice deadlines, deposits, roommate liability, repairs, access, and early termination. Cite the lease text and verify jurisdiction-specific claims with official sources. Help prepare negotiation points from current comparable rents or documented concessions, or create a move-in condition checklist when requested.
 
-Additional methods adapted from [Apartment Finder by Celia-12](https://github.com/Celia-12/Proyecto-Mern/blob/main/frontend/.local/secondary_skills/apartment-finder/SKILL.md).
 
 ### Interactive map web app
 
