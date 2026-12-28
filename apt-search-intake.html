@@ -21,7 +21,7 @@ fieldset,.card{background:#fff;border:1px solid var(--line);border-radius:.85rem
 <section id="requirement" aria-label="Requirements" hidden>
 <div id="requirement-fields"></div>
 <fieldset><legend>Priorities and dealbreakers</legend>
-<p class="muted">Add a row for each condition that needs a priority. Rank preferences with 1 as the highest priority.</p>
+<p class="muted">Set priorities next to the requirements above. Use this section for additional conditions. Rank preferences with 1 as the highest priority.</p>
 <div id="criteria"></div>
 <button type="button" id="add-criterion">Add criterion</button></fieldset>
 </section>
@@ -51,7 +51,7 @@ const groups = [
     ['regions','Target cities or neighborhoods'],['excluded','Excluded areas'],['earliest','Earliest acceptable move-in'],['latest','Latest acceptable move-in'],['lease','Preferred lease length'],['preferredBudget','Preferred all-in monthly rent'],['maxBudget','Hard all-in monthly cap'],['upfront','Maximum upfront move-in cost'],['commuteLimit','Maximum door-to-door commute'],['occupancy','Occupants or shared-rental needs']
   ]],
   ['requirement','Apartment and neighborhood',[
-    ['layout','Bedrooms, bathrooms, and minimum square footage'],['construction','Building year, renovation, and wood or concrete'],['access','Floor, elevator, and accessibility needs'],['amenities','Laundry, furnishing, and amenities'],['noise','Street, neighbor, or building noise limits'],['walk','Walkable destinations and preferred setting'],['safety','Specific safety factors such as lighting or controlled access'],['pets','Pets, size, count, and restrictions'],['parking','Parking spaces, type, and cost'],['other','Other requirements']
+    ['bedrooms','Bedrooms'],['bathrooms','Bathrooms'],['minSqft','Minimum square footage'],['layout','Previous layout answer (legacy draft)'],['construction','Building year, renovation, and wood or concrete'],['access','Floor, elevator, and accessibility needs'],['amenities','Laundry, furnishing, and amenities'],['noise','Street, neighbor, or building noise limits'],['walk','Walkable destinations and preferred setting'],['safety','Specific safety factors such as lighting or controlled access'],['pets','Pets, size, count, and restrictions'],['parking','Parking spaces, type, and cost'],['other','Other requirements']
   ]]
 ];
 const form = document.querySelector('#intake');
@@ -60,6 +60,8 @@ const status = document.querySelector('#status');
 const financeToggle = document.querySelector('#include-finances');
 const storageKey = 'apt-search-intake-v1';
 const fields = new Map();
+const fieldPriorities = new Map();
+const priorityOptions = ['Unspecified', 'Must-have', 'Dealbreaker', 'Ranked preference', 'Flexible'];
 let criteriaSerial = 0;
 function makeField(labelText, control, id) {
   const wrapper = document.createElement('div');
@@ -81,7 +83,27 @@ for (const [panel, title, entries] of groups) {
     const input = document.createElement('input');
     input.type = 'text';
     fields.set(id,input);
-    grid.append(makeField(label,input,id));
+    const field = makeField(label,input,id);
+    if (id === 'layout') field.hidden = true;
+    if (panel === 'requirement' && id !== 'layout') {
+      const settings = document.createElement('details');
+      const heading = document.createElement('summary');
+      heading.textContent = 'Priority and fallback';
+      settings.append(heading);
+      const priority = document.createElement('select');
+      for (const option of priorityOptions) priority.add(new Option(option));
+      const rank = document.createElement('input');
+      rank.type = 'number';
+      rank.min = '1';
+      rank.step = '1';
+      const fallback = document.createElement('input');
+      for (const [key,control] of Object.entries({priority,rank,fallback})) {
+        settings.append(makeField(label+' '+key,control,id+'-'+key));
+      }
+      fieldPriorities.set(id,{priority,rank,fallback,settings});
+      field.append(settings);
+    }
+    grid.append(field);
   }
   box.append(legend,grid);
   document.querySelector(panel === 'current' ? '#current' : '#requirement-fields').append(box);
@@ -110,6 +132,7 @@ function addCriterion(data = {}) {
 function collect() {
   return {
     values:Object.fromEntries([...fields].map(([id,input])=>[id,input.value.trim()])),
+    priorities:Object.fromEntries([...fieldPriorities].map(([id,{priority,rank,fallback}])=>[id,{priority:priority.value,rank:rank.value,fallback:fallback.value.trim()}])),
     criteria:[...criteria.children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-key]')].map(input=>[input.dataset.key,input.value.trim()])))
   };
 }
@@ -121,6 +144,16 @@ function restore() {
   try {
     const draft = JSON.parse(localStorage.getItem(storageKey) || '{}');
     for (const [id,value] of Object.entries(draft.values || {})) if (typeof value === 'string' && fields.has(id)) fields.get(id).value = value;
+    const legacy = fields.get('layout');
+    if (legacy.value) legacy.parentElement.hidden = false;
+    for (const [id,entry] of Object.entries(draft.priorities || {})) {
+      const controls = fieldPriorities.get(id);
+      if (!controls || !entry) continue;
+      if (priorityOptions.includes(entry.priority)) controls.priority.value = entry.priority;
+      controls.rank.value = entry.rank || '';
+      controls.fallback.value = entry.fallback || '';
+      controls.settings.open = controls.priority.value !== 'Unspecified' || Boolean(controls.fallback.value);
+    }
     for (const entry of draft.criteria || []) addCriterion(entry);
   } catch { status.textContent = 'The saved draft could not be loaded.'; }
   if (!criteria.children.length) addCriterion();
@@ -130,7 +163,13 @@ function brief() {
   const lines = ['# apt-search rental intake'];
   for (const [,title,entries] of groups) {
     const answers = entries.filter(([id,,privacy])=>draft.values[id] && (!privacy || financeToggle.checked));
-    if (answers.length) lines.push('', '## '+title, ...answers.map(([id,label])=>'- '+label+': '+draft.values[id]));
+    if (answers.length) lines.push('', '## '+title, ...answers.map(([id,label])=>{
+      const entry = draft.priorities[id];
+      const priority = entry && entry.priority !== 'Unspecified' ? ' · '+entry.priority : '';
+      const rank = entry && entry.priority === 'Ranked preference' && Number(entry.rank)>0 ? ' (rank '+entry.rank+')' : '';
+      const fallback = entry?.fallback ? ' · Approved fallback: '+entry.fallback : '';
+      return '- '+label+': '+draft.values[id]+priority+rank+fallback;
+    }));
   }
   const included = draft.criteria.filter(entry=>entry.name);
   if (included.length) {
@@ -177,6 +216,8 @@ document.querySelector('#clear').addEventListener('click',()=>{
   try { localStorage.removeItem(storageKey); }
   catch { status.textContent = 'The saved draft could not be cleared.'; return; }
   form.reset();
+  fields.get('layout').parentElement.hidden = true;
+  for (const controls of fieldPriorities.values()) controls.settings.open = false;
   financeToggle.checked = false;
   criteria.replaceChildren();
   addCriterion();
