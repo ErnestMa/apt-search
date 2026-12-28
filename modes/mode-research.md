@@ -8,6 +8,12 @@
 4. Look for resident reviews and local forum reports. Link and date recurring themes, distinguish anecdotes from documented conditions, and flag source conflicts. Use relevant official or primary data for transit, building facts, flood risk, and neighborhood conditions. Avoid safety guarantees and demographic proxies.
 5. Flag concrete concerns beside the listing, such as conflicting photos or addresses, unusual payment pressure, or pricing far below comparable units. Verify the property and leasing contact independently before suggesting outreach. Mark removed listings and record source coverage.
 
+## Verify tours and leasing contacts
+
+Check the listing and official leasing page for an upcoming open house, posted tour times, or walkthroughs by appointment. Include the date, local time and time zone, tour format if stated, and booking or RSVP link. Use “by appointment” when scheduling is offered without posted times and “not listed” when no tour information is published. A posted slot is subject to availability.
+
+Provide the verified public leasing office or agent and its published phone number, email, or official contact form. Link to the source and note the date checked. When details cannot be verified, say so and provide the listing link. Report a booking only after explicit approval and confirmed submission.
+
 ## Relax and rank
 
 If the full search yields no credible match, relax one eligible preference at a time from lowest priority upward. Keep prior relaxations in effect, log each pass, and stop when credible matches appear or eligible preferences run out. Keep uncertain leads outside the verified ranking.
