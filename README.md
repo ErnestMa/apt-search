@@ -29,6 +29,10 @@ Try “Use `apt-search` to help me find a rental” for the full workflow, or �
 
 See the [skill instructions](SKILL.md) and [setup guide](apt-search-setup.md).
 
+### Compare specific rentals
+
+Say “Use `apt-search compare` on these three listings” and paste their links, addresses, or unit numbers. You can also select units from an earlier report. The comparison covers all-in rent, move-in costs, availability, lease terms, amenities, commute, and tours. It stays within the options you provide. The default output is a chat table. Ask for HTML if you want a file.
+
 ## 中文简介
 
 `apt-search` 是一个专门用于住宅租赁的找房技能。它可以评估租房预算，比较不同地区的租金、通勤、过路费和停车费，核实房源，并生成按地区排序的 HTML 报告和交互式地图。
@@ -50,6 +54,10 @@ See the [skill instructions](SKILL.md) and [setup guide](apt-search-setup.md).
 
 详见[技能说明](SKILL.md)和[安装指南](apt-search-setup.md)。
 
+
+### 对比指定房源
+
+输入「用 `apt-search compare` 对比这三个房源」，附上链接、地址或房号，也可以从之前的报告中选出房源。它只比较你指定的选项，涵盖每月总租金、入住费用、可入住时间、租期、设施、通勤和看房安排。默认在聊天中显示对比表，也可以要求生成 HTML 文件。
 
 ## Intake form · 租房表单
 
