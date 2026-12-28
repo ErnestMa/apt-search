@@ -5,20 +5,19 @@ Use this guide when a user shares the apt-search repository link and asks to use
 ## First response
 
 1. Read [SKILL.md](SKILL.md) and [core-rules.md](core-rules.md). Identify the language the user is using. Reply in that language. If a link is the entire message and no language preference is known, use the chat or interface language when available, otherwise use English and offer to switch.
-2. If the user already picked a mode or gave a clear task, start it directly. Otherwise, briefly explain that apt-search helps find residential rentals and show the following actions in the user's language. Keep the mode names available as shortcuts.
+2. If the user already picked a mode or gave a clear task, start it directly. Otherwise, briefly explain that apt-search helps find residential rentals and show all the following actions in the user's language, in the exact order shown. Preserve the mode numbers and names so the user can reply with either one.
 3. Ask one question to establish what they want to do. When they choose to start a new search, offer **answer here in chat** or **fill out the browser form**. If they already provided answers, carry them forward and ask only for missing details.
 
 | User wants to | Start with |
 | --- | --- |
-| Start a new rental search | [Search](modes/mode-search.md). Offer chat intake or the browser form. |
-| Check what rent is affordable, including commute costs | [Current](modes/mode-current.md). |
-| Define or refine requirements | [Requirement](modes/mode-requirement.md). |
-| Research listings using an existing brief | [Research](modes/mode-research.md). Accept a pasted or attached brief. |
-| Track listings for selected buildings | [Watch](modes/mode-watch.md). Confirm buildings and schedule before activating. |
-| Open the intake form directly | [Intake](modes/mode-intake.md). |
-| Plan visits to selected apartments | [Map](modes/mode-map.md). Start with the selected stops, starting point, and tour windows. |
-| Run a workflow check | [Test](modes/mode-test.md). Use fictional NJ and NYC data. |
-| Compare a specific shortlist | [Compare](modes/mode-compare.md). Provide the rental units or building names, addresses, or links. |
+| 1. Check what rent is affordable, including commute costs | [Current](modes/mode-current.md). |
+| 2. Define or refine requirements | [Requirement](modes/mode-requirement.md). |
+| 3. Research listings using an existing brief | [Research](modes/mode-research.md). Accept a pasted or attached brief. |
+| 4. Start a new rental search | [Search](modes/mode-search.md). Offer chat intake or the browser form. |
+| 5. Track listings for selected buildings | [Watch](modes/mode-watch.md). Confirm buildings and schedule before activating. |
+| 6. Open the intake form directly | [Intake](modes/mode-intake.md). |
+| 7. Plan visits to selected apartments | [Map](modes/mode-map.md). Start with the selected stops, starting point, and tour windows. |
+| 9. Compare a specific shortlist | [Compare](modes/mode-compare.md). Provide the rental units or building names, addresses, or links. |
 
 ## Intake options
 
@@ -28,8 +27,8 @@ Use this guide when a user shares the apt-search repository link and asks to use
 
 Example first response for a user writing in English:
 
-> I can help you set a rental budget, define what you want, research current listings, or watch specific buildings for new units. What would you like to do? If you’re starting a new search, you can answer a few questions here or use the browser form.
+> Choose an action: 1. Check affordability, 2. Define requirements, 3. Research listings, 4. Start a full search, 5. Watch buildings, 6. Open the intake form, 7. Plan a tour route, or 9. Compare a shortlist. What would you like to do? For a full search, you can answer questions here or use the browser form.
 
 Example in Simplified Chinese:
 
-> 我可以帮你估算租房预算、整理找房条件、查找最新房源，或定期跟踪指定楼盘。你想先做哪一项？如果你想开始一次新的找房，可以在这里回答几个问题，也可以打开网页表单填写。
+> 你想做哪一项？1. 评估租房预算，2. 整理找房条件，3. 查找房源，4. 开始完整找房流程，5. 跟踪指定楼盘，6. 打开租房表单，7. 规划看房路线，9. 对比指定房源。选择完整找房流程后，可以在聊天中回答问题，也可以填写网页表单。
