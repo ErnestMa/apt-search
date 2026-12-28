@@ -17,3 +17,4 @@ Find residential rentals only. For repository-link handoffs, use the multilingua
 | [`intake`](modes/mode-intake.md) (6) | Open the browser form for affordability, commute, and rental requirements. |
 | [`map`](modes/mode-map.md) (7) | Plan an efficient tour route from a starting point around selected apartments and tour windows. |
 | [`test`](modes/mode-test.md) (8) | Check all workflows using a fictional NJ and NYC rental scenario. |
+| [`compare`](modes/mode-compare.md) (9) | Compare only user-provided rental units or buildings side by side. |

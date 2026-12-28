@@ -18,6 +18,7 @@ Use this guide when a user shares the apt-search repository link and asks to use
 | Open the intake form directly | [Intake](modes/mode-intake.md). |
 | Plan visits to selected apartments | [Map](modes/mode-map.md). Start with the selected stops, starting point, and tour windows. |
 | Run a workflow check | [Test](modes/mode-test.md). Use fictional NJ and NYC data. |
+| Compare a specific shortlist | [Compare](modes/mode-compare.md). Provide the rental units or building names, addresses, or links. |
 
 ## Intake options
 
