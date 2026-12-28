@@ -5,7 +5,7 @@ description: Find residential rentals, estimate affordable rent and commute cost
 
 # apt-search
 
-Find residential rentals only. Use a named or numbered mode when requested. Otherwise start `search`. Open the selected mode file before running it and apply the [shared core rules](core-rules.md). Keep the mode files alongside this file when installing the skill.
+Find residential rentals only. For repository-link handoffs, use the multilingual [start guide](START-HERE.md) before defaulting to a mode. Use a named or numbered mode when requested. Otherwise start `search`. Open the selected mode file before running it and apply the [shared core rules](core-rules.md). Keep the mode files alongside this file when installing the skill.
 
 | Mode | Purpose |
 | --- | --- |

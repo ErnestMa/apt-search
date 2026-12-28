@@ -1,5 +1,11 @@
 # apt-search
 
+[Start here](START-HERE.md) · [启动指南](START-HERE.md)
+
+To start from this repository link, ask your agent to open the start guide. It offers chat or browser-form intake in your language.
+
+把仓库链接发给助手时，可以请它打开启动指南，用你的语言选择聊天问答或网页表单。
+
 Rental-only apartment search skill with affordability analysis, commute costs, and ranked HTML reports.
 
 ## English
