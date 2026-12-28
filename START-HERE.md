@@ -10,12 +10,12 @@ Use this guide when a user shares the apt-search repository link and asks to use
 
 | User wants to | Start with |
 | --- | --- |
-| Start a new rental search | [Search](mode-search.md). Offer chat intake or the browser form. |
-| Check what rent is affordable, including commute costs | [Current](mode-current.md). |
-| Define or refine requirements | [Requirement](mode-requirement.md). |
-| Research listings using an existing brief | [Research](mode-research.md). Accept a pasted or attached brief. |
-| Track listings for selected buildings | [Watch](mode-watch.md). Confirm buildings and schedule before activating. |
-| Open the intake form directly | [Intake](mode-intake.md). |
+| Start a new rental search | [Search](modes/mode-search.md). Offer chat intake or the browser form. |
+| Check what rent is affordable, including commute costs | [Current](modes/mode-current.md). |
+| Define or refine requirements | [Requirement](modes/mode-requirement.md). |
+| Research listings using an existing brief | [Research](modes/mode-research.md). Accept a pasted or attached brief. |
+| Track listings for selected buildings | [Watch](modes/mode-watch.md). Confirm buildings and schedule before activating. |
+| Open the intake form directly | [Intake](modes/mode-intake.md). |
 
 ## Intake options
 

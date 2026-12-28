@@ -1,6 +1,6 @@
 # Set up apt-search
 
-Use the same SKILL.md on each platform. Keep core-rules.md, mode-current.md, mode-requirement.md, mode-research.md, mode-search.md, mode-watch.md, and mode-intake.md next to it. Keep the optional HTML template in assets/ap-search-results-template.html alongside it when the platform supports companion files.
+Use the same SKILL.md on each platform. Keep core-rules.md, modes/mode-current.md, modes/mode-requirement.md, modes/mode-research.md, modes/mode-search.md, modes/mode-watch.md, and modes/mode-intake.md next to it. Keep the optional HTML template in assets/ap-search-results-template.html alongside it when the platform supports companion files.
 
 | Platform | Setup |
 | --- | --- |

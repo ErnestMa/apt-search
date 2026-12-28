@@ -9,9 +9,9 @@ Find residential rentals only. For repository-link handoffs, use the multilingua
 
 | Mode | Purpose |
 | --- | --- |
-| [`current`](mode-current.md) (1) | Estimate an affordable rent range and compare location costs. |
-| [`requirement`](mode-requirement.md) (2) | Confirm the search brief and prioritize requirements. |
-| [`research`](mode-research.md) (3) | Verify listings and deliver a ranked report and map. |
-| [`search`](mode-search.md) (4) | Run `current` → `requirement` → `research`, carrying answers forward. |
-| [`watch`](mode-watch.md) (5) | Monitor selected rental buildings and report listing changes on a schedule. |
-| [`intake`](mode-intake.md) (6) | Open the browser form for affordability, commute, and rental requirements. |
+| [`current`](modes/mode-current.md) (1) | Estimate an affordable rent range and compare location costs. |
+| [`requirement`](modes/mode-requirement.md) (2) | Confirm the search brief and prioritize requirements. |
+| [`research`](modes/mode-research.md) (3) | Verify listings and deliver a ranked report and map. |
+| [`search`](modes/mode-search.md) (4) | Run `current` → `requirement` → `research`, carrying answers forward. |
+| [`watch`](modes/mode-watch.md) (5) | Monitor selected rental buildings and report listing changes on a schedule. |
+| [`intake`](modes/mode-intake.md) (6) | Open the browser form for affordability, commute, and rental requirements. |
