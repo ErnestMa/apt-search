@@ -59,17 +59,17 @@ Two fixture matches after relaxing the minimum size preference.
 
 Best matches in Jersey City, NJ
 
-| Rank | Property and unit | Availability and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | NJ-A · Jersey City, NJ · fictional address withheld | June 1, 2030 · lease term unspecified · fixture only | $3,200 base · $3,350 all-in · upfront and concessions unspecified | 1 bedroom · 735 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 10:30–11:00 a.m. ET · confirmed in fixture · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/nj-a) · [Supporting source](https://example.invalid/evidence) |
+| Rank | Apartment / building name | Address and unit | Availability and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Fixture Building A | NJ-A · Jersey City, NJ · fictional address withheld | June 1, 2030 · lease term unspecified · fixture only | $3,200 base · $3,350 all-in · upfront and concessions unspecified | 1 bedroom · 735 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 10:30–11:00 a.m. ET · confirmed in fixture · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/nj-a) · [Supporting source](https://example.invalid/evidence) |
 
 ### Manhattan, NY
 
 Best matches in Manhattan, NY
 
-| Rank | Property and unit | Availability and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 2 | NY-B · Manhattan, NY · fictional address withheld | June 1, 2030 · lease term unspecified · fixture only | $3,400 base · $3,500 all-in · upfront and concessions unspecified | 1 bedroom · 725 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 11:45 a.m.–12:30 p.m. ET · fixture open house · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/ny-b) · [Supporting source](https://example.invalid/evidence) |
+| Rank | Apartment / building name | Address and unit | Availability and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 | Fixture Building B | NY-B · Manhattan, NY · fictional address withheld | June 1, 2030 · lease term unspecified · fixture only | $3,400 base · $3,500 all-in · upfront and concessions unspecified | 1 bedroom · 725 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 11:45 a.m.–12:30 p.m. ET · fixture open house · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/ny-b) · [Supporting source](https://example.invalid/evidence) |
 
 ### Hoboken, NJ
 
