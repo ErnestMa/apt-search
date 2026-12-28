@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental comparison · apt-search</title>
+<style>
+:root{color-scheme:light;--ink:#183231;--muted:#48605d;--line:#c8dbd6;--accent:#146052;--panel:#fff;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:#f2f7f5}
+*{box-sizing:border-box}body{margin:0}main{max-width:76rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1,h2,h3{line-height:1.15}h1{font-size:clamp(2rem,7vw,3.3rem);letter-spacing:-.05em;margin:.2rem 0}h2{font-size:1.4rem;margin:0 0 .8rem}p{margin:.4rem 0 1rem}.meta{color:var(--muted)}a{color:var(--accent);text-underline-offset:.2em}nav{margin:1.2rem 0}nav ul{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;padding:0}section{margin-top:1.6rem}.card,.table-wrap{border:1px solid var(--line);border-radius:1rem;background:var(--panel)}.card{padding:1.15rem 1.25rem}.table-wrap{overflow:auto}.table-wrap:focus-visible{outline:3px solid var(--accent);outline-offset:3px}table{min-width:42rem;width:100%;border-collapse:separate;border-spacing:0}caption{text-align:left;padding:.8rem 1rem;font-weight:650;color:var(--muted)}th,td{padding:.7rem .9rem;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}thead th{background:#18584e;color:#fff}th:first-child{position:sticky;left:0;z-index:1;min-width:10.5rem;width:26%}tbody th{background:#edf5f1}thead th:first-child{z-index:2}tbody td{min-width:13rem}tbody tr:last-child>*{border-bottom:0}.returns{margin-top:.6rem;font-size:.9rem}
+@media print{main{padding:0}.table-wrap{overflow:visible}table{min-width:0}th:first-child{position:static;min-width:0}tbody td{min-width:0}tr{break-inside:avoid}nav,.returns{display:none}}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+<h1>Rental comparison</h1>
+<p class="meta">Checked {{comparison_date}} · {{option_count}} supplied options</p>
+</header>
+<nav aria-label="Contents"><ul>
+<li><a href="#summary">Recommendation</a></li>
+<li><a href="#comparison">Side-by-side comparison</a></li>
+<li><a href="#verification">Verification and sources</a></li>
+</ul></nav>
+<section id="summary" class="card">
+<h2>Recommendation</h2>
+<p><strong>Best fit:</strong> {{best_fit_or_conditional_recommendation}}</p>
+<p><strong>Lowest verified monthly cost:</strong> {{lowest_verified_cost_and_basis}}</p>
+<p><strong>Key trade-off:</strong> {{decision_tradeoff}}</p>
+<p><strong>Search criteria:</strong> {{budget_move_in_window_and_priorities}}</p>
+</section>
+<section id="comparison">
+<h2>Side-by-side comparison</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable rental comparison">
+<table>
+<caption>Only the units or buildings supplied for comparison</caption>
+<thead>
+<tr><th scope="col">Criterion</th><th scope="col">{{option_a_apartment_name}}</th><th scope="col">{{option_b_apartment_name}}</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Address and unit</th><td>{{option_a_address_and_unit}}</td><td>{{option_b_address_and_unit}}</td></tr>
+<tr><th scope="row">Evidence scope</th><td>{{option_a_unit_or_building_level}}</td><td>{{option_b_unit_or_building_level}}</td></tr>
+<tr><th scope="row">Availability and move-in</th><td>{{option_a_availability_and_move_in}}</td><td>{{option_b_availability_and_move_in}}</td></tr>
+<tr><th scope="row">Lease term</th><td>{{option_a_lease_term}}</td><td>{{option_b_lease_term}}</td></tr>
+<tr><th scope="row">Base rent and recurring fees</th><td>{{option_a_base_rent_and_fees}}</td><td>{{option_b_base_rent_and_fees}}</td></tr>
+<tr><th scope="row">Monthly all-in housing cost</th><td>{{option_a_all_in_cost_and_estimates}}</td><td>{{option_b_all_in_cost_and_estimates}}</td></tr>
+<tr><th scope="row">Concession and effective rent</th><td>{{option_a_concession_terms_and_effective_rent}}</td><td>{{option_b_concession_terms_and_effective_rent}}</td></tr>
+<tr><th scope="row">Upfront cash</th><td>{{option_a_refundable_and_nonrefundable_costs}}</td><td>{{option_b_refundable_and_nonrefundable_costs}}</td></tr>
+<tr><th scope="row">Layout and amenities</th><td>{{option_a_beds_baths_size_floor_and_amenities}}</td><td>{{option_b_beds_baths_size_floor_and_amenities}}</td></tr>
+<tr><th scope="row">Pets, parking, and access</th><td>{{option_a_pet_parking_and_access_rules}}</td><td>{{option_b_pet_parking_and_access_rules}}</td></tr>
+<tr><th scope="row">Commute and monthly travel</th><td>{{option_a_commute_time_mode_and_cost}}</td><td>{{option_b_commute_time_mode_and_cost}}</td></tr>
+<tr><th scope="row">Housing plus travel</th><td>{{option_a_combined_monthly_cost}}</td><td>{{option_b_combined_monthly_cost}}</td></tr>
+<tr><th scope="row">Requirement fit</th><td>{{option_a_hard_requirements_and_tradeoffs}}</td><td>{{option_b_hard_requirements_and_tradeoffs}}</td></tr>
+<tr><th scope="row">Tour and leasing contact</th><td>{{option_a_tour_status_timing_and_contact}}</td><td>{{option_b_tour_status_timing_and_contact}}</td></tr>
+<tr><th scope="row">Listing and date checked</th><td>{{option_a_listing_link_and_check_date}}</td><td>{{option_b_listing_link_and_check_date}}</td></tr>
+</tbody>
+</table>
+</div>
+<p class="returns"><a href="#top">Back to top</a></p>
+</section>
+<section id="verification" class="card">
+<h2>Verification and sources</h2>
+<p>{{unknowns_conflicts_and_cost_assumptions}}</p>
+<ul><li>{{source_links_with_labels_and_check_dates}}</li></ul>
+</section>
+</main>
+</body>
+</html>
