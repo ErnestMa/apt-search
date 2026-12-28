@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>apt-search · Rental intake</title>
+<style>
+:root{color-scheme:light;--ink:#17292a;--muted:#526766;--accent:#175d50;--line:#d5e2de;background:#f1f6f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:auto;padding:2.5rem 1rem 4rem}h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.045em;margin:0}h2{margin:0 0 1rem;font-size:1.3rem}p{margin:.4rem 0 1rem;color:var(--muted)}
+nav,.actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:1.2rem 0}button{font:inherit;padding:.55rem .9rem;border:1px solid var(--line);border-radius:.55rem;background:white;color:var(--ink);cursor:pointer}button[aria-pressed=true],.primary{background:var(--accent);color:white;border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #4c9585;outline-offset:2px}
+fieldset,.card{background:#fff;border:1px solid var(--line);border-radius:.85rem;margin:0 0 1rem;padding:1.2rem;min-width:0}legend{font-weight:700;padding:0 .35rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.9rem 1rem}.field{display:grid;align-content:start;gap:.35rem}label{font-size:.92rem;font-weight:600}input,select,textarea{width:100%;min-width:0;font:inherit;color:inherit;border:1px solid #afc3bd;border-radius:.4rem;padding:.48rem;background:#fff}textarea{resize:vertical}.row{display:grid;grid-template-columns:2fr 1.15fr .65fr 1.4fr auto;gap:.5rem;align-items:end;margin:.65rem 0}.muted{font-size:.88rem;color:var(--muted)}#status{min-height:1.5em}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;margin:0}summary{cursor:pointer} [hidden]{display:none!important}@media(max-width:640px){.row{grid-template-columns:1fr 1fr}.row .field:first-child{grid-column:1/-1}}
+</style>
+<main>
+<header><h1>Rental intake</h1><p>Capture your budget, commute, and rental priorities. Copy the brief when you’re ready to search.</p></header>
+<nav aria-label="Intake steps">
+<button type="button" data-panel="current" aria-controls="current" aria-pressed="true">Affordability</button>
+<button type="button" data-panel="requirement" aria-controls="requirement" aria-pressed="false">Requirements</button>
+<button type="button" data-panel="review" aria-controls="review" aria-pressed="false">Review &amp; export</button>
+</nav>
+<form id="intake" autocomplete="off">
+<section id="current" aria-label="Affordability"></section>
+<section id="requirement" aria-label="Requirements" hidden>
+<div id="requirement-fields"></div>
+<fieldset><legend>Priorities and dealbreakers</legend>
+<p class="muted">Add a row for each condition that needs a priority. Rank preferences with 1 as the highest priority.</p>
+<div id="criteria"></div>
+<button type="button" id="add-criterion">Add criterion</button></fieldset>
+</section>
+</form>
+<section id="review" class="card" aria-label="Review and export" hidden>
+<h2>Search brief</h2>
+<label><input type="checkbox" id="include-finances" style="width:auto"> Include personal income, spending, savings, and reserve figures</label>
+<p class="muted">Enable this for a full affordability analysis. Leave it off when sharing a brief that only needs your rental budget.</p>
+<div class="actions"><button type="button" class="primary" id="copy">Copy brief</button><button type="button" id="download">Download Markdown</button></div>
+<pre id="preview"></pre>
+</section>
+<footer><p id="status" role="status">Drafts stay in this browser when local storage is available.</p><button type="button" id="clear">Clear local draft</button></footer>
+</main>
+<script>
+'use strict';
+const groups = [
+  ['current','Current housing',[
+    ['location','Current city or neighborhood'],['leaseEnd','Current lease end'],['moveIn','Estimated move-in date or month'],['rent','Current base rent per month'],['housingExtras','Monthly utilities, parking, pet fees, insurance, and other extras'],['comfort','How comfortable is your current rent?']
+  ]],
+  ['current','Monthly cash flow and move-in funds',[
+    ['household','Whose finances should be included?'],['income','Typical monthly take-home income','private'],['variable','Variable income and how much to count','private'],['spending','Monthly nonhousing spending','private'],['debt','Monthly debt payments','private'],['savings','Monthly savings target','private'],['cushion','Desired monthly cushion','private'],['moveFunds','Cash available for moving and protected reserves','private'],['changes','Expected expenses after moving']
+  ]],
+  ['current','Commute and location costs',[
+    ['destinations','Office and other regular destinations'],['frequency','Trips or office days per week'],['route','Travel modes, routes, and commute times'],['tolls','Round-trip tolls, congestion fees, and discounts'],['parkingCosts','Current home and destination parking costs'],['transit','Transit passes, fares, fuel, or charging costs'],['reimbursements','Employer reimbursements'],['alternatives','How might travel change in each target area?']
+  ]],
+  ['requirement','Locations, timing, and budget',[
+    ['regions','Target cities or neighborhoods'],['excluded','Excluded areas'],['earliest','Earliest acceptable move-in'],['latest','Latest acceptable move-in'],['lease','Preferred lease length'],['preferredBudget','Preferred all-in monthly rent'],['maxBudget','Hard all-in monthly cap'],['upfront','Maximum upfront move-in cost'],['commuteLimit','Maximum door-to-door commute'],['occupancy','Occupants or shared-rental needs']
+  ]],
+  ['requirement','Apartment and neighborhood',[
+    ['layout','Bedrooms, bathrooms, and minimum square footage'],['construction','Building year, renovation, and wood or concrete'],['access','Floor, elevator, and accessibility needs'],['amenities','Laundry, furnishing, and amenities'],['noise','Street, neighbor, or building noise limits'],['walk','Walkable destinations and preferred setting'],['safety','Specific safety factors such as lighting or controlled access'],['pets','Pets, size, count, and restrictions'],['parking','Parking spaces, type, and cost'],['other','Other requirements']
+  ]]
+];
+const form = document.querySelector('#intake');
+const criteria = document.querySelector('#criteria');
+const status = document.querySelector('#status');
+const financeToggle = document.querySelector('#include-finances');
+const storageKey = 'apt-search-intake-v1';
+const fields = new Map();
+let criteriaSerial = 0;
+function makeField(labelText, control, id) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'field';
+  const label = document.createElement('label');
+  label.textContent = labelText;
+  label.htmlFor = id;
+  control.id = id;
+  wrapper.append(label, control);
+  return wrapper;
+}
+for (const [panel, title, entries] of groups) {
+  const box = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = title;
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  for (const [id,label] of entries) {
+    const input = document.createElement('input');
+    input.type = 'text';
+    fields.set(id,input);
+    grid.append(makeField(label,input,id));
+  }
+  box.append(legend,grid);
+  document.querySelector(panel === 'current' ? '#current' : '#requirement-fields').append(box);
+}
+function addCriterion(data = {}) {
+  const row = document.createElement('div');
+  row.className = 'row';
+  const serial = ++criteriaSerial;
+  for (const [key,label] of [['name','Criterion'],['priority','Priority'],['rank','Rank'],['fallback','Approved fallback']]) {
+    const input = document.createElement(key === 'priority' ? 'select' : 'input');
+    input.dataset.key = key;
+    if (key === 'priority') for (const option of ['Must-have','Dealbreaker','Ranked preference','Flexible']) input.add(new Option(option));
+    if (key === 'rank') { input.type = 'number'; input.min = '1'; input.step = '1'; }
+    if (data[key]) input.value = data[key];
+    row.append(makeField(label,input,'criterion-'+serial+'-'+key));
+  }
+  const remove = document.createElement('button');
+  remove.type = 'button';
+  remove.textContent = 'Remove';
+  remove.setAttribute('aria-label','Remove criterion '+serial);
+  remove.addEventListener('click',()=>{ row.remove(); save(); document.querySelector('#add-criterion').focus(); });
+  row.append(remove);
+  criteria.append(row);
+  return row;
+}
+function collect() {
+  return {
+    values:Object.fromEntries([...fields].map(([id,input])=>[id,input.value.trim()])),
+    criteria:[...criteria.children].map(row=>Object.fromEntries([...row.querySelectorAll('[data-key]')].map(input=>[input.dataset.key,input.value.trim()])))
+  };
+}
+function save() {
+  try { localStorage.setItem(storageKey,JSON.stringify(collect())); }
+  catch { status.textContent = 'Local storage is unavailable. Export the brief before closing this page.'; }
+}
+function restore() {
+  try {
+    const draft = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    for (const [id,value] of Object.entries(draft.values || {})) if (typeof value === 'string' && fields.has(id)) fields.get(id).value = value;
+    for (const entry of draft.criteria || []) addCriterion(entry);
+  } catch { status.textContent = 'The saved draft could not be loaded.'; }
+  if (!criteria.children.length) addCriterion();
+}
+function brief() {
+  const draft = collect();
+  const lines = ['# apt-search rental intake'];
+  for (const [,title,entries] of groups) {
+    const answers = entries.filter(([id,,privacy])=>draft.values[id] && (!privacy || financeToggle.checked));
+    if (answers.length) lines.push('', '## '+title, ...answers.map(([id,label])=>'- '+label+': '+draft.values[id]));
+  }
+  const included = draft.criteria.filter(entry=>entry.name);
+  if (included.length) {
+    lines.push('', '## Priorities and dealbreakers');
+    for (const entry of included) {
+      const rank = entry.priority === 'Ranked preference' && Number(entry.rank)>0 ? ' (rank '+entry.rank+')' : '';
+      lines.push('- '+entry.name+': '+entry.priority+rank+(entry.fallback ? '. Approved fallback: '+entry.fallback : ''));
+    }
+  }
+  return lines.length > 1 ? lines.join('\n')+'\n' : '';
+}
+for (const button of document.querySelectorAll('[data-panel]')) button.addEventListener('click',()=>{
+  for (const item of document.querySelectorAll('[data-panel]')) {
+    const active = item === button;
+    item.setAttribute('aria-pressed',String(active));
+    document.getElementById(item.dataset.panel).hidden = !active;
+  }
+  if (button.dataset.panel === 'review') renderReview();
+});
+function renderReview() { document.querySelector('#preview').textContent = brief() || 'Fill in at least one field to create a brief.'; }
+form.addEventListener('input',save);
+form.addEventListener('submit',event=>event.preventDefault());
+financeToggle.addEventListener('change',renderReview);
+document.querySelector('#add-criterion').addEventListener('click',()=>{ addCriterion().querySelector('input').focus(); save(); });
+document.querySelector('#copy').addEventListener('click',async ()=>{
+  const text = brief();
+  if (!text) { status.textContent = 'Fill in at least one field first.'; return; }
+  try { await navigator.clipboard.writeText(text); status.textContent = 'Search brief copied.'; }
+  catch { status.textContent = 'Clipboard is unavailable here. Download the Markdown file or select and copy the preview.'; }
+});
+document.querySelector('#download').addEventListener('click',()=>{
+  const text = brief();
+  if (!text) { status.textContent = 'Fill in at least one field first.'; return; }
+  const url = URL.createObjectURL(new Blob([text],{type:'text/markdown;charset=utf-8'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'apt-search-brief.md';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  status.textContent = 'Search brief downloaded.';
+});
+document.querySelector('#clear').addEventListener('click',()=>{
+  if (!confirm('Clear all intake answers stored in this browser?')) return;
+  try { localStorage.removeItem(storageKey); }
+  catch { status.textContent = 'The saved draft could not be cleared.'; return; }
+  form.reset();
+  financeToggle.checked = false;
+  criteria.replaceChildren();
+  addCriterion();
+  renderReview();
+  status.textContent = 'Local draft cleared.';
+});
+restore();
+</script>
+</html>
