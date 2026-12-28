@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apartment search results</title>
+<style>
+body{max-width:76rem;margin:auto;padding:2rem 1rem;font:1rem/1.55 system-ui,sans-serif;color:#18252d;background:#f6f8f9}
+h1,h2,h3{line-height:1.2;color:#153e44} section{margin:2rem 0}
+.scroll{overflow-x:auto;background:white;border:1px solid #c8d4d8;border-radius:.5rem}
+table{border-collapse:collapse;width:100%} caption{text-align:left;padding:.75rem;font-weight:650}
+th,td{text-align:left;vertical-align:top;padding:.65rem .8rem;border-bottom:1px solid #dce4e7}
+thead th{background:#e6eff0} tbody tr:last-child>*{border-bottom:0}
+.listings{min-width:67rem} a{color:#13565e}
+@media print{body{background:white;padding:0}.scroll{overflow:visible}.listings{min-width:0;font-size:9pt}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<h1>NJ–NYC rental search · fixture run</h1><p><strong>Fictional data.</strong> Prices, listings, routes and events are test inputs. <a href="fixture-map.html">Open interactive test map</a> · <a href="fixture-intake-brief.md">Open filled intake brief</a></p>
+<p>Search date December 27, 2026 · Availability checked Fixture only</p>
+</header>
+<nav aria-labelledby="contents">
+<h2 id="contents">Table of contents</h2>
+<ul>
+<li><a href="#affordability-intake">Affordability intake</a></li>
+<li><a href="#search-requirements">Search requirements</a></li>
+<li><a href="#location-cost-comparison">Location cost comparison</a></li>
+<li><a href="#ranked-apartments">Ranked apartments</a>
+<ul><li><a href="#region-jersey-city">Jersey City</a></li><li><a href="#region-manhattan">Manhattan</a></li><li><a href="#region-hoboken">Hoboken</a></li></ul>
+</li>
+<li><a href="#search-adjustments">Search adjustments</a></li>
+<li><a href="#pending-verification">Pending verification</a></li>
+</ul>
+<ul><li><a href="#route">Tour route</a></li><li><a href="#tests">Test results</a></li></ul></nav>
+<main>
+<section>
+<h2 id="affordability-intake">Affordability intake</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Intake item</th><th scope="col">Answer or estimate</th></tr></thead>
+<tbody>
+<tr><th scope="row">Current location and lease end</th><td>Jersey City, NJ · lease end unspecified</td></tr>
+<tr><th scope="row">Estimated move-in date and flexibility</th><td>June 1, 2030 · listings must allow June move-in</td></tr>
+<tr><th scope="row">Current base rent, extras, and all-in housing cost</th><td>$2,700 base + $200 extras = $2,900 monthly</td></tr>
+<tr><th scope="row">Comfort with current rent</th><td>Unspecified in fixture</td></tr>
+<tr><th scope="row">Monthly take-home income and whose finances are included</th><td>$9,000 take-home · fictional individual</td></tr>
+<tr><th scope="row">Variable income and assumptions</th><td>Unspecified in fixture</td></tr>
+<tr><th scope="row">Nonhousing spending and debt payments</th><td>Unspecified in fixture</td></tr>
+<tr><th scope="row">Monthly savings target and cushion</th><td>Unspecified in fixture</td></tr>
+<tr><th scope="row">Move-in funds and protected reserves</th><td>Unspecified in fixture</td></tr>
+<tr><th scope="row">Expected spending changes after moving</th><td>Unspecified in fixture</td></tr>
+<tr><th scope="row">Comfortable rent range and ceiling</th><td>$4,000 before commute. Location-specific all-in ceilings: NJ $3,415 and NYC $3,922 before applying the $3,600 search cap. Comfortable range unspecified.</td></tr>
+<tr><th scope="row">Regular destinations and office days</th><td>Lower Manhattan · 3 office days/week · 13 days/month in fixture</td></tr>
+<tr><th scope="row">Commute modes, routes, and timing by location</th><td>Unspecified in fixture</td></tr>
+<tr><th scope="row">Tolls, parking, fares, and reimbursements</th><td>NJ $15 toll + $25 parking + $5 fuel per office day; NYC $6 transit round trip; no reimbursement in fixture.</td></tr>
+<!-- Add rows for any other intake answers. -->
+</tbody></table></div>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="search-requirements">Search requirements</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Criterion</th><th scope="col">Requirement or preference</th><th scope="col">Priority</th><th scope="col">Approved fallback</th></tr></thead>
+<tbody>
+<tr><th scope="row">Target regions and exclusions</th><td>Jersey City, Hoboken, Manhattan</td><td>Required</td><td>None confirmed</td></tr>
+<tr><th scope="row">Move-in window and lease length</th><td>June 2030 · lease length unspecified</td><td>Required</td><td>None confirmed</td></tr>
+<tr><th scope="row">Monthly and move-in budgets</th><td>$3,600 hard housing cap · upfront cap unspecified</td><td>Must-have</td><td>None confirmed</td></tr>
+<tr><th scope="row">Commute and walkability</th><td>Lower Manhattan · travel mode varies by origin · time cap unspecified</td><td>Unspecified</td><td>None confirmed</td></tr>
+<tr><th scope="row">Bedrooms, bathrooms, and size</th><td>One bedroom required · 750 sq ft ranked second</td><td>Must-have + preference 2</td><td>None confirmed</td></tr>
+<tr><th scope="row">Building year and construction</th><td>Unspecified in fixture</td><td>Unspecified</td><td>None confirmed</td></tr>
+<tr><th scope="row">Noise, setting, and safety considerations</th><td>Unspecified in fixture</td><td>Unspecified</td><td>None confirmed</td></tr>
+<tr><th scope="row">Pets and parking</th><td>Unspecified in fixture</td><td>Must-have for cats</td><td>None confirmed</td></tr>
+<tr><th scope="row">Amenities, access, and other dealbreakers</th><td>In-unit laundry ranked first</td><td>Preference 1</td><td>None confirmed</td></tr>
+<!-- Split grouped rows when their criteria have different priorities. Include every captured criterion. -->
+</tbody></table></div>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="location-cost-comparison">Location cost comparison</h2>
+<p>13 office days/month. All rates are synthetic. Current Jersey City uses the same NJ commute assumptions.</p>
+<div class="scroll"><table>
+<caption>Monthly housing and travel costs</caption>
+<thead><tr><th scope="col">Location</th><th scope="col">All-in housing</th><th scope="col">Tolls and congestion charges</th><th scope="col">Destination parking</th><th scope="col">Transit, fuel, and other costs</th><th scope="col">Reimbursements</th><th scope="col">Combined total</th><th scope="col">Difference vs. current</th></tr></thead>
+<tbody>
+<tr><th scope="row">Current Jersey City </th><td>$2,900</td><td>$195</td><td>$325</td><td>$65</td><td>$0</td><td>$3,485</td><td>Baseline</td></tr><tr><th scope="row">NJ target </th><td>$3,350</td><td>$195</td><td>$325</td><td>$65</td><td>$0</td><td>$3,935</td><td>+$450</td></tr><tr><th scope="row">NYC target </th><td>$3,500</td><td>$0</td><td>$0</td><td>$78</td><td>$0</td><td>$3,578</td><td>+$93</td></tr></tbody></table></div>
+<p>NYC is $357/month cheaper than the NJ target. NYC break-even all-in housing cost is $3,857/month at the modeled transit cost. The $3,600 search cap still applies.</p>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="ranked-apartments">Ranked apartments</h2>
+<p>Two fixture matches after relaxing the minimum size preference.</p>
+<!-- Repeat this region block for each region. Order regions by their top result and use global ranks. -->
+<h3 id="region-jersey-city">Jersey City, NJ</h3>
+<div class="scroll"><table class="listings">
+<caption>Best matches in Jersey City, NJ</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Property and unit</th><th scope="col">Availability and lease</th><th scope="col">Cost</th><th scope="col">Specs and fit</th><th scope="col">Reviews and trade-offs</th><th scope="col">Tours and contact</th><th scope="col">Sources</th></tr></thead>
+<tbody>
+<tr><td>1</td><th scope="row">NJ-A · Jersey City, NJ · fictional address withheld</th><td>June 1, 2030 · lease term unspecified · fixture only</td><td>$3,200 base · $3,350 all-in · upfront and concessions unspecified</td><td>1 bedroom · 735 sq ft · cat permitted · in-unit laundry</td><td>No resident reviews in fixture. Size preference relaxed.</td><td>10:30–11:00 a.m. ET · confirmed in fixture<br>No real contact in fixture<br>No public booking link in fixture</td><td><a href="https://example.invalid/listing/nj-a">Listing</a><br><a href="https://example.invalid/evidence">Supporting source</a></td></tr>
+</tbody></table></div>
+<!-- Repeat this region block for each region. Order regions by their top result and use global ranks. -->
+<h3 id="region-manhattan">Manhattan, NY</h3>
+<div class="scroll"><table class="listings">
+<caption>Best matches in Manhattan, NY</caption>
+<thead><tr><th scope="col">Rank</th><th scope="col">Property and unit</th><th scope="col">Availability and lease</th><th scope="col">Cost</th><th scope="col">Specs and fit</th><th scope="col">Reviews and trade-offs</th><th scope="col">Tours and contact</th><th scope="col">Sources</th></tr></thead>
+<tbody>
+<tr><td>2</td><th scope="row">NY-B · Manhattan, NY · fictional address withheld</th><td>June 1, 2030 · lease term unspecified · fixture only</td><td>$3,400 base · $3,500 all-in · upfront and concessions unspecified</td><td>1 bedroom · 725 sq ft · cat permitted · in-unit laundry</td><td>No resident reviews in fixture. Size preference relaxed.</td><td>11:45 a.m.–12:30 p.m. ET · fixture open house<br>No real contact in fixture<br>No public booking link in fixture</td><td><a href="https://example.invalid/listing/ny-b">Listing</a><br><a href="https://example.invalid/evidence">Supporting source</a></td></tr>
+</tbody></table></div>
+<h3 id="region-hoboken">Hoboken, NJ</h3><p>No verified match. NJ-C has an unverified cat policy.</p><p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="search-adjustments">Search adjustments</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Pass</th><th scope="col">Preference relaxed</th><th scope="col">Cumulative changes</th><th scope="col">Outcome</th></tr></thead>
+<tbody><tr><th scope="row">1</th><td>Full requirements</td><td>None</td><td>No verified matches</td></tr>
+<tr><th scope="row">2</th><td>750 sq ft minimum preference</td><td>Size only</td><td>NJ-A and NY-B qualify</td></tr></tbody>
+</table></div>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section>
+<h2 id="pending-verification">Pending verification</h2>
+<ul><li>NJ-C · Hoboken · cat policy unknown. NY-D excluded for exceeding the cap. · <a href="https://example.invalid/listing/nj-c">Listing</a></li></ul>
+<p>Synthetic listings and source links are illustrative and intentionally do not resolve. No public data was checked.</p>
+<p><a href="#contents">Back to contents</a></p>
+</section>
+<section id="route"><h2>Tour route · simulated</h2><p>Start at 10:00 a.m. ET from the fictional NJ start. Mode: simulated driving. End at NY-B. Total elapsed time to the end of the open-house window is 2 h 30 min, including 55 min of modeled travel. Arrival buffer is 10 min per stop.</p><div class="scroll"><table><thead><tr><th>Stop</th><th>Arrive</th><th>Tour</th><th>Status</th><th>Travel to next</th></tr></thead><tbody><tr><th>NJ-A · Jersey City</th><td>10:20 a.m.</td><td>10:30–11:00 a.m.</td><td>Confirmed in fixture</td><td>35 min</td></tr><tr><th>NY-B · Manhattan</th><td>11:35 a.m.</td><td>11:45 a.m.–12:30 p.m.</td><td>Open house in fixture</td><td>End</td></tr></tbody></table></div><p>The 10:45 a.m. stop overlaps NJ-A. Request another time or visit on a separate day. No actual directions or appointments were created.</p><p><a href="#contents">Back to contents</a></p></section>
+<section id="tests"><h2>Test results</h2><div class="scroll"><table><thead><tr><th>Mode</th><th>Result</th><th>Evidence</th></tr></thead><tbody>
+<tr><th>Current</th><td>Pass · fixture</td><td>Asserted the affordability ceiling and $357 difference.</td></tr>
+<tr><th>Requirement</th><td>Pass · fixture</td><td>Retained hard filters and ranked both preferences. Preserved June move-in.</td></tr>
+<tr><th>Research</th><td>Pass · fixture</td><td>Checked strict and relaxed passes, deduplication, and exclusions. Generated the populated report and map.</td></tr>
+<tr><th>Search</th><td>Pass · fixture</td><td>Ran budget and requirements through ranking and artifacts. This is a simulation, not an agent runtime test.</td></tr>
+<tr><th>Watch</th><td>Pass · simulated</td><td>Detected NJ-E and the NY-B price change once. Kept NJ-A after a simulated source failure. Live scheduling not run.</td></tr>
+<tr><th>Intake</th><td>Pass · JS test double</td><td>Ran the form script for input, priority entry, draft save and restore, and optional financial export. Browser clipboard, mobile, and download interactions not run.</td></tr>
+<tr><th>Map</th><td>Pass · fixture</td><td>Checked route order, travel arithmetic, buffers, and the conflict. Actual navigation and browser map interaction not run.</td></tr>
+<tr><th>Test dispatcher</th><td>Pass · structural</td><td>One manual suite invocation with no real side effects. Automatic dispatch by an external agent not run.</td></tr>
+</tbody></table></div><p><a href="#contents">Back to contents</a></p></section></main>
+</body>
+</html>
