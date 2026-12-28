@@ -16,7 +16,9 @@ Provide the verified public leasing office or agent and its published phone numb
 
 ## Relax and rank
 
-If the full search yields no credible match, relax one eligible preference at a time from lowest priority upward. Keep prior relaxations in effect, log each pass, and stop when credible matches appear or eligible preferences run out. Keep uncertain leads outside the verified ranking.
+If the full search yields no credible match, relax one eligible preference at a time from lowest priority upward. Keep prior relaxations in effect, log each pass, and stop when credible matches appear or eligible preferences run out. Keep leads with unknown non-availability hard criteria outside the verified tables.
+
+Include every verified qualifying unit found within the stated search scope, even when highlighting only a few top picks. Also include buildings or floor plans in the same regional table when the evidence supports all hard requirements other than availability for the requested window. Rank available units first, then list these entries with a visible status such as **No current availability**, **Waitlist**, or **Outside move-in window**. Record the checked date, the direct availability or waitlist link where available, and the next known opening if published. Use a building or floor-plan row when no specific unit is available. Keep unverified availability distinct from confirmed unavailability, and avoid counting either as an available match. If no available unit fits the full brief, continue the authorized relaxation sequence even when qualifying unavailable properties exist.
 
 Rank by earliest qualifying pass, then fit against the original preference order. Break ties using evidence confidence and estimated all-in cost. State why each unit ranks where it does and summarize the cheapest verified option and up to three strongest matches when available.
 
@@ -27,7 +29,7 @@ Use the [HTML report template](../templates/ap-search-results-template.html) whe
 1. **Contents.** Link to each section and region, with return links.
 2. **Affordability intake and search requirements.** Show all captured fields, estimated move-in date and flexibility, priorities, approved fallbacks, and unknown or skipped answers. If the user plans to share the report, omit financial inputs they ask to keep private while preserving resulting limits.
 3. **Location cost comparison.** Show housing, commute expenses, reimbursements, combined totals, and differences from the current location.
-4. **Ranked listings.** Group by region and order the regions by their strongest result. Sort each table best-first and show global rank, apartment or building name (use “Not listed” if unpublished), unit and address, availability and check date, costs, fit, trade-offs, reviews, tour availability, public leasing contact or booking link, and direct listing and evidence links.
+4. **Ranked listings.** Group by region and order the regions by their strongest result. Show separate counts of available qualifying units and qualifying entries without current availability. Sort each table best-first and show global rank, apartment or building name (use “Not listed” if unpublished), unit and address, availability and check date, costs, fit, trade-offs, reviews, tour availability, public leasing contact or booking link, and direct listing and evidence links.
 5. **Search adjustments and pending verification.** Record each relaxation, unresolved leads, and source gaps. Distinguish “no verified matches found” from a claim that no listings exist.
 
 Use accessible tables, mobile-readable styling, escaped listing text, and safe web URLs. Verify table order, link targets, and match statuses before delivery.
