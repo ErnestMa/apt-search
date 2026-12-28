@@ -24,7 +24,9 @@
 <section id="summary" class="card">
 <h2>Recommendation</h2>
 <p><strong>Best fit:</strong> {{best_fit_or_conditional_recommendation}}</p>
-<p><strong>Lowest verified monthly cost:</strong> {{lowest_verified_cost_and_basis}}</p>
+<p><strong>Lowest comparable billed cost:</strong> {{lowest_comparable_billed_cost_and_eligibility}}</p>
+<p><strong>Lowest billed cost among eligible units:</strong> {{lowest_eligible_billed_cost_or_no_verified_match}}</p>
+<p><strong>Cost basis:</strong> Billed monthly housing cost includes recurring charges and labeled estimates. Concessions, upfront cash, and travel are shown separately.</p>
 <p><strong>Key trade-off:</strong> {{decision_tradeoff}}</p>
 <p><strong>Search criteria:</strong> {{budget_move_in_window_and_priorities}}</p>
 </section>
@@ -42,8 +44,8 @@
 <tr><th scope="row">Availability and move-in</th><td>{{option_a_availability_and_move_in}}</td><td>{{option_b_availability_and_move_in}}</td></tr>
 <tr><th scope="row">Lease term</th><td>{{option_a_lease_term}}</td><td>{{option_b_lease_term}}</td></tr>
 <tr><th scope="row">Base rent and recurring fees</th><td>{{option_a_base_rent_and_fees}}</td><td>{{option_b_base_rent_and_fees}}</td></tr>
-<tr><th scope="row">Monthly all-in housing cost</th><td>{{option_a_all_in_cost_and_estimates}}</td><td>{{option_b_all_in_cost_and_estimates}}</td></tr>
-<tr><th scope="row">Concession and effective rent</th><td>{{option_a_concession_terms_and_effective_rent}}</td><td>{{option_b_concession_terms_and_effective_rent}}</td></tr>
+<tr><th scope="row">Billed monthly all-in housing cost</th><td>{{option_a_all_in_cost_and_estimates}}</td><td>{{option_b_all_in_cost_and_estimates}}</td></tr>
+<tr><th scope="row">Concession-adjusted rent and lease terms</th><td>{{option_a_concession_terms_and_effective_rent}}</td><td>{{option_b_concession_terms_and_effective_rent}}</td></tr>
 <tr><th scope="row">Upfront cash</th><td>{{option_a_refundable_and_nonrefundable_costs}}</td><td>{{option_b_refundable_and_nonrefundable_costs}}</td></tr>
 <tr><th scope="row">Layout and amenities</th><td>{{option_a_beds_baths_size_floor_and_amenities}}</td><td>{{option_b_beds_baths_size_floor_and_amenities}}</td></tr>
 <tr><th scope="row">Pets, parking, and access</th><td>{{option_a_pet_parking_and_access_rules}}</td><td>{{option_b_pet_parking_and_access_rules}}</td></tr>
