@@ -13,6 +13,7 @@ Find residential rentals only. Use a named or numbered mode when requested. Othe
 | [`requirement`](mode-requirement.md) (2) | Confirm the search brief and prioritize requirements. |
 | [`research`](mode-research.md) (3) | Verify listings and deliver a ranked report and map. |
 | [`search`](mode-search.md) (4) | Run `current` → `requirement` → `research`, carrying answers forward. |
+| [`watch`](mode-watch.md) (5) | Monitor selected rental buildings and report listing changes on a schedule. |
 
 ## Core rules
 
