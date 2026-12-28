@@ -53,34 +53,38 @@ NYC is $357/month cheaper than the NJ target. NYC break-even all-in housing cost
 
 ## Ranked apartments
 
-Two fixture matches after relaxing the minimum size preference.
+Two fixture matches after relaxing the minimum size preference. Available qualifying units: 2 · Qualifying entries without current availability: 1.
 
 ### Jersey City, NJ
 
 Best matches in Jersey City, NJ
 
-| Rank | Apartment / building name | Address and unit | Availability and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
+| Rank | Apartment / building name | Address and unit | Availability status and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Fixture Building A | NJ-A · Jersey City, NJ · fictional address withheld | June 1, 2030 · lease term unspecified · fixture only | $3,200 base · $3,350 all-in · upfront and concessions unspecified | 1 bedroom · 735 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 10:30–11:00 a.m. ET · confirmed in fixture · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/nj-a) · [Supporting source](https://example.invalid/evidence) |
+| 1 | Fixture Building A | NJ-A · Jersey City, NJ · fictional address withheld | Available · June 1, 2030 · lease term unspecified · fixture only | $3,200 base · $3,350 all-in · upfront and concessions unspecified | 1 bedroom · 735 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 10:30–11:00 a.m. ET · confirmed in fixture · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/nj-a) · [Supporting source](https://example.invalid/evidence) |
 
 ### Manhattan, NY
 
 Best matches in Manhattan, NY
 
-| Rank | Apartment / building name | Address and unit | Availability and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
+| Rank | Apartment / building name | Address and unit | Availability status and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 2 | Fixture Building B | NY-B · Manhattan, NY · fictional address withheld | June 1, 2030 · lease term unspecified · fixture only | $3,400 base · $3,500 all-in · upfront and concessions unspecified | 1 bedroom · 725 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 11:45 a.m.–12:30 p.m. ET · fixture open house · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/ny-b) · [Supporting source](https://example.invalid/evidence) |
+| 2 | Fixture Building B | NY-B · Manhattan, NY · fictional address withheld | Available · June 1, 2030 · lease term unspecified · fixture only | $3,400 base · $3,500 all-in · upfront and concessions unspecified | 1 bedroom · 725 sq ft · cat permitted · in-unit laundry | No resident reviews in fixture. Size preference relaxed. | 11:45 a.m.–12:30 p.m. ET · fixture open house · No real contact in fixture · No public booking link in fixture | [Listing](https://example.invalid/listing/ny-b) · [Supporting source](https://example.invalid/evidence) |
 
 ### Hoboken, NJ
 
-No verified match. NJ-C has an unverified cat policy.
+No available qualifying unit. NJ-C has an unverified cat policy.
+
+| Rank | Apartment / building name | Address and unit | Availability status and lease | Cost | Specs and fit | Reviews and trade-offs | Tours and contact | Sources |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| — | Fixture Building F | NJ-F · Hoboken, NJ · building-level floor plan | Outside move-in window · next fixture opening July 15, 2030 | $3,400 all-in · fixture price | 1 bedroom · 780 sq ft · cat permitted · in-unit laundry | Meets non-availability requirements | No posted tour or real contact in fixture | [Fixture availability](https://example.invalid/listing/nj-f) |
 
 ## Search adjustments
 
 | Pass | Preference relaxed | Cumulative changes | Outcome |
 | --- | --- | --- | --- |
 | 1 | Full requirements | None | No verified matches |
-| 2 | 750 sq ft minimum preference | Size only | NJ-A and NY-B qualify |
+| 2 | 750 sq ft minimum preference | Size only | NJ-A and NY-B qualify for June. NJ-F fits the property criteria and opens in July. |
 
 ## Pending verification
 
@@ -105,9 +109,10 @@ The 10:45 a.m. stop overlaps NJ-A. Request another time or visit on a separate d
 | --- | --- | --- |
 | Current | Pass · fixture | Asserted the affordability ceiling and $357 difference. |
 | Requirement | Pass · fixture | Retained hard filters and ranked both preferences. Preserved June move-in. |
-| Research | Pass · fixture | Checked strict and relaxed passes, deduplication, and exclusions. Generated the populated report and map. |
+| Research | Pass · fixture | Checked strict and relaxed passes, deduplication, and exclusions. Verified two available matches and one qualifying floor plan outside the window. |
 | Search | Pass · fixture | Ran budget and requirements through ranking and artifacts. This is a simulation, not an agent runtime test. |
 | Watch | Pass · simulated | Detected NJ-E and the NY-B price change once. Kept NJ-A after a simulated source failure. Live scheduling not run. |
-| Intake | Pass · JS test double | Ran the form script for input, priority entry, draft save and restore, and optional financial export. Browser clipboard, mobile, and download interactions not run. |
+| Intake | Pass · JS test double | Ran the form script for field-linked priorities and fallback export, legacy draft compatibility, and optional financial export. Browser clipboard, mobile, and download interactions not run. |
 | Map | Pass · fixture | Checked route order, travel arithmetic, buffers, and the conflict. Actual navigation and browser map interaction not run. |
+| Compare | Pass · fixture | Compared NJ-A and NY-B only. The all-in housing difference was $150. |
 | Test dispatcher | Pass · structural | One manual suite invocation with no real side effects. Automatic dispatch by an external agent not run. |

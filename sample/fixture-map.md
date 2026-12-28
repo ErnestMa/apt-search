@@ -9,12 +9,13 @@
 | NJ-A | Fixture Building A | Jersey City, NJ | Green · Best Value | $3,200 | $3,350 | 1 bed, baths unspecified, 735 sq ft, cat permitted, in-unit laundry | [Fixture listing](https://example.invalid/listing/nj-a) |
 | NY-B | Fixture Building B | Manhattan, NY | Orange · Top of Budget | $3,400 | $3,500 | 1 bed, baths unspecified, 725 sq ft, cat permitted, in-unit laundry | [Fixture listing](https://example.invalid/listing/ny-b) |
 | NJ-C | Fixture Building C | Hoboken, NJ | Pending verification | Unspecified | $3,300 | 1 bed, baths unspecified, 765 sq ft, cat policy unknown | [Fixture listing](https://example.invalid/listing/nj-c) |
+| NJ-F | Fixture Building F | Hoboken, NJ | Outside move-in window · July 15, 2030 | Unspecified | $3,400 | 1 bed, baths unspecified, 780 sq ft, cat permitted, in-unit laundry | [Fixture availability](https://example.invalid/listing/nj-f) |
 
 The map legend also uses blue for Strong Mid-Range and red for Flagged. Neither tier is assigned to a listing in this fixture.
 
 ## Tour route
 
-**Fictional NJ start → NJ-A in Jersey City → NY-B in Manhattan.** NJ-C is pending verification and has no scheduled stop.
+**Fictional NJ start → NJ-A in Jersey City → NY-B in Manhattan.** NJ-C is pending verification and NJ-F opens outside the move-in window. Neither has a scheduled stop.
 
 | Order | Arrive (ET) | Visit (ET) | Tour status | Travel to next stop |
 | --- | --- | --- | --- | --- |
