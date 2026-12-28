@@ -1,0 +1,21 @@
+# Compare mode
+
+Compare only the residential rental units or apartment buildings the user supplies. Use the [shared core rules](../core-rules.md). Accept listing URLs, names and addresses, unit numbers, pasted details, or listings selected from a prior report. If nothing was provided, ask for the options. If an identity is ambiguous, ask a focused question or clearly mark it unresolved.
+
+## Scope and verification
+
+- Do not add neighboring buildings, substitute units, or run a new shortlist search. Use the web only to verify or enrich the supplied options. If the user specified an exact unit, keep the comparison at that unit. For a building supplied without a unit, label building-level facts and identify specific verified units only when the user asks for a unit-level comparison within that building. Never quote the building's lowest advertised rent as a specific unit price.
+- Reuse confirmed budget, move-in dates, commute patterns, and priorities. If a missing criterion would change the recommendation, ask for it or make the comparison conditional. Keep options in the table when they fail a hard criterion or lack availability and explain the issue.
+- Verify exact unit price, lease terms, availability, fees, concessions, floor plan, and tour details where possible. Show source links and dates checked. If the listing is inaccessible, use supplied information and identify estimates, conflicts, and gaps.
+
+## Compare side by side
+
+Use a table with one column per option or one row per option when that is easier to read. Clearly separate the apartment or building name, address and unit, and whether the information is unit-level or building-level. Include comparable facts that matter to the user:
+
+- Base rent, recurring extras, estimated all-in rent, upfront cash, and concession-adjusted rent and eligibility.
+- Move-in date, availability status, and lease length.
+- Beds, baths, square footage, floor, relevant amenities, pet and parking rules, and known noise or access considerations.
+- Commute time and location-dependent monthly costs when locations differ and the user provided a commute. Avoid counting residential parking twice.
+- Hard-requirement fit, ranked trade-offs, and confirmed open houses or tour options with verified public leasing contacts when available.
+
+Summarize the best fit for the stated priorities and explain any close decision. If a hard requirement is unknown, make the recommendation conditional. With no stated ranking preferences, show the key differences and identify the cheapest verified all-in option when possible. Deliver the comparison in chat by default, or as HTML when the user requests a file. The default comparison does not create a map, watch, outreach, or booking.
