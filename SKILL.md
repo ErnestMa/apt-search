@@ -15,3 +15,4 @@ Find residential rentals only. For repository-link handoffs, use the multilingua
 | [`search`](modes/mode-search.md) (4) | Run `current` → `requirement` → `research`, carrying answers forward. |
 | [`watch`](modes/mode-watch.md) (5) | Monitor selected rental buildings and report listing changes on a schedule. |
 | [`intake`](modes/mode-intake.md) (6) | Open the browser form for affordability, commute, and rental requirements. |
+| [`map`](modes/mode-map.md) (7) | Plan an efficient tour route from a starting point around selected apartments and tour windows. |
