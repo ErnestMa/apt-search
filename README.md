@@ -22,6 +22,7 @@ Rental-only apartment search skill with affordability analysis, commute costs, a
 | [`search`](modes/mode-search.md) | Run `current` → `requirement` → `research`. This is the default when you omit the mode. |
 | [`watch`](modes/mode-watch.md) | Check selected buildings on a schedule and alert you to new units or changes in rent, concessions, or availability. Requires a scheduler with web access and persistent state. |
 | [`map`](modes/mode-map.md) | Plan a route from your starting point around the selected apartments and their tour times. |
+| [`test`](modes/mode-test.md) | Exercise all workflows with fictional NJ and NYC data, without real watches or bookings. |
 
 Try “Use `apt-search` to help me find a rental” for the full workflow, or “Use `apt-search current`” for affordability only. To monitor a shortlist, try “Use `apt-search watch` to check these buildings every weekday at 9 a.m. Eastern.”
 
@@ -41,6 +42,7 @@ See the [skill instructions](SKILL.md) and [setup guide](apt-search-setup.md).
 | [`search`](modes/mode-search.md) | 依次执行 `current` → `requirement` → `research`。未指定模式时默认使用。 |
 | [`watch`](modes/mode-watch.md) | 定期检查指定楼盘，有新房源或租金、优惠、可入住时间发生变化时发出提醒。需要支持联网和保存历史结果的定时任务功能。 |
 | [`map`](modes/mode-map.md) | 从指定起点出发，结合所选房源的看房时间规划路线。 |
+| [`test`](modes/mode-test.md) | 用虚构的新泽西和纽约市租房场景检验各模式，不创建真实提醒或预约。 |
 
 输入「使用 `apt-search` 帮我找房」开始完整流程，或输入「运行 `apt-search current`」单独评估租房预算。想跟踪指定楼盘，可以输入「使用 `apt-search watch`，每个工作日上午 9 点（美东时间）检查这些楼盘」。用中文发起请求时，问答和报告使用简体中文。
 
