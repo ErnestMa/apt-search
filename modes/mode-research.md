@@ -16,7 +16,7 @@ Rank by earliest qualifying pass, then fit against the original preference order
 
 ## Deliver the HTML report
 
-Use the [bundled template](../assets/ap-search-results-template.html) or the [repository-root template](../ap-search-results-template.html) when available. Otherwise generate equivalent standalone HTML. Save the report to the user's files when supported.
+Use the [HTML report template](../templates/ap-search-results-template.html) when available. Otherwise generate equivalent standalone HTML. Save the report to the user's files when supported.
 
 1. **Contents.** Link to each section and region, with return links.
 2. **Affordability intake and search requirements.** Show all captured fields, estimated move-in date and flexibility, priorities, approved fallbacks, and unknown or skipped answers. If the user plans to share the report, omit financial inputs they ask to keep private while preserving resulting limits.
