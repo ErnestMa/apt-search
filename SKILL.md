@@ -11,19 +11,6 @@ Search for residential rentals only. Apply this scope across all four modes and 
 
 Use available web search and browser tools for live research. If the host cannot browse, complete the intake and evaluate any user-supplied listings, marking the live search as pending. If the host can create files, return a standalone .html file. Otherwise, provide complete HTML in a code block for saving locally. No platform-specific extension or account connection is required to start.
 
-## 中文简介与模式说明
-
-`apt-search` 是一个只用于住宅租赁的找房技能。它可以评估租房预算、整理需求、核实房源，并按地区输出排序后的 HTML 对比报告和交互式地图。预算分析会比较租金、杂费和通勤支出，例如每周进办公室三天时，不同居住地点的过路费、拥堵费、停车费和公共交通费用。
-
-| 模式 | 用途 |
-| --- | --- |
-| `current`（现状与预算） | 了解目前住在哪里、房租和日常开支、税后收入、储蓄目标、通勤频率及预计入住日期，估算合适的租金范围和预算上限。 |
-| `requirement`（需求与优先级） | 确认目标区域、入住时间、租期、预算、通勤、户型、楼体结构、噪音、步行便利性、宠物和停车等条件，并区分硬性要求、不可接受项和可放宽的偏好。 |
-| `research`（房源调研） | 搜索多个平台，核实具体房源的租金、费用和可入住日期，参考住户评价。没有完全匹配的房源时，从最低优先级开始逐项放宽偏好。输出按地区排序的 HTML 报告和交互式地图。 |
-| `search`（完整找房流程） | 依次执行 `current` → `requirement` → `research`，沿用已收集的答案。未指定模式时默认执行此流程。 |
-
-例如，输入「使用 `apt-search` 帮我找房」开始完整流程，或输入「运行 `apt-search current`」单独评估租房预算。使用中文提出请求时，以简体中文进行问答和生成报告，保留英文模式名、地址和原始房源链接。
-
 ## Start with the user's goal
 
 Use an explicitly requested mode by name or number. If the user provides no mode, immediately start Mode 4 (`search`). Each of the first three modes can also run independently. Reuse details the user has already confirmed and ask only for gaps or changes. Use short rounds of two to four related questions, accept ranges or free text, and allow “skip,” “unsure,” and “use my previous answer.” Offer relevant examples when a question is ambiguous. Summarize decisions before moving on and correct only the affected inputs when an answer changes.
