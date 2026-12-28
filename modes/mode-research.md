@@ -21,7 +21,7 @@ Use the [HTML report template](../templates/ap-search-results-template.html) whe
 1. **Contents.** Link to each section and region, with return links.
 2. **Affordability intake and search requirements.** Show all captured fields, estimated move-in date and flexibility, priorities, approved fallbacks, and unknown or skipped answers. If the user plans to share the report, omit financial inputs they ask to keep private while preserving resulting limits.
 3. **Location cost comparison.** Show housing, commute expenses, reimbursements, combined totals, and differences from the current location.
-4. **Ranked listings.** Group by region and order the regions by their strongest result. Sort each table best-first and show global rank, unit and address, availability and check date, costs, fit, trade-offs, reviews, and direct listing and evidence links.
+4. **Ranked listings.** Group by region and order the regions by their strongest result. Sort each table best-first and show global rank, unit and address, availability and check date, costs, fit, trade-offs, reviews, tour availability, public leasing contact or booking link, and direct listing and evidence links.
 5. **Search adjustments and pending verification.** Record each relaxation, unresolved leads, and source gaps. Distinguish “no verified matches found” from a claim that no listings exist.
 
 Use accessible tables, mobile-readable styling, escaped listing text, and safe web URLs. Verify table order, link targets, and match statuses before delivery.
