@@ -37,3 +37,10 @@ See the [skill instructions](SKILL.md) and [setup guide](apt-search-setup.md).
 输入「使用 `apt-search` 帮我找房」开始完整流程，或输入「运行 `apt-search current`」单独评估租房预算。想跟踪指定楼盘，可以输入「使用 `apt-search watch`，每个工作日上午 9 点（美东时间）检查这些楼盘」。用中文发起请求时，问答和报告使用简体中文。
 
 详见[技能说明](SKILL.md)和[安装指南](apt-search-setup.md)。
+
+
+## Intake form · 租房表单
+
+Use [`apt-search intake`](mode-intake.md) to open the [intake form](https://ernestma.github.io/apt-search/apt-search-intake.html) on desktop or mobile. Fill it in, then copy or download the brief and share it with the skill.
+
+使用 [`apt-search intake`](mode-intake.md) 在电脑或手机上打开[租房表单](https://ernestma.github.io/apt-search/apt-search-intake.html)。填完后，复制或下载摘要，再将其发送给租房助手。
